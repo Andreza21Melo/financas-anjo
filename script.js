@@ -117,9 +117,9 @@ const modalDetalhes = document.getElementById("modal-detalhes");
 
 const detalhesConteudo = document.getElementById("detalhes-conteudo");
 
-const  btnFecharDetalhes = document.getElementById("bnt-fechar-detalhes");
+const  btnFecharDetalhes = document.getElementById("btn-fechar-detalhes");
 
-const btnEditar = document.getElementById("bnt-editar");
+const btnEditar = document.getElementById("btn-editar");
 
 let lancamentoSelecionado = null;
 
@@ -134,7 +134,7 @@ let idParaExcluir = null;
   }
 );
 
-btnFecharDetalhes.addEventlistener("click" , () => {
+btnFecharDetalhes.addEventListener("click" , () => {
   modalDetalhes.classList.remove("ativo");
   lancamentoSelecionado = null;
 });
