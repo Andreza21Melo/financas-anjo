@@ -952,7 +952,19 @@ detalhesConteudo.innerHTML = `
   </button>
 
     `:
+const btnExcluirDetalhes = document.getElementById("btn-excluir-detalhes");
 
+btnExcluirDetalhes.addEventListener("click", (event) => {
+
+  event.stopPropagation();
+
+  idParaExcluir = lancamentoSelecionado.id;
+
+  modalDetalhes.classList.remove("ativo");
+
+  modalExcluir.classList.add("ativo");
+
+});
     
     modalDetalhes.classList.add("ativo");
     
