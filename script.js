@@ -918,37 +918,46 @@ li.innerHTML = `
 
   </div>
 
-  <button
+li.addEventListener("click" , () => {
+lancamentoSelecionado = item
+detalhesConteudo.innerHTML = `
+    <p><strong>Descrição:</strong>${item.descricao}</p>
+
+               <p>strong>Descrição:</strong>$
+               {Number(item.valor).toLocalString(
+    "pt-BR",
+    {
+      style:"currency",
+      currency:"BRL"
+    }
+               )
+               }</p>
+  <p><strong>Categoria:</strong>${item.categoria || "Não informada"}</p>
+
+    <p><strong>Tipo:</strong>${item.tipo || "Não informado"}</p>
+
+    <p><strong>Data:</strong>${new Date(item.data +"T00:00:00").toLocaleDateString("pt-BR")}</p>
+
+    <p><strong>Forma de pagamento:</strong>${item.farma_pagamento || "Não informada"}</p>
+
+    <p><strong>Status:</strong>${item.status || "Não informado"}</p>
+
+    <p><strong>Observação:</strong>${item.observacao || "Nenhuma"}</p>
+
+     <button
     class="btn-excluir"
     data-id="${item.id}"
   >
     🗑️
   </button>
-`;
 
-li.addEventListener("click" , () => {
+    `:
 
-  li.classList.toggle(
-    "mostrar-lixeira"
-  );
-});    
-
- const btnExcluir =
-  li.querySelector(".btn-excluir");
-
-btnExcluir.addEventListener(
-  "click",
-  async (event) => {
-
-    event.stopPropagation();
-
-    idParaExcluir = item.id;
-
-modalExcluir.classList.add(
-  "ativo"
-);
-  }
-);   
+    
+    modalDetalhes.classList.add("ativo");
+    
+});
+ 
 
 lista.appendChild(li);
     
