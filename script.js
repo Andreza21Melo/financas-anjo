@@ -917,59 +917,60 @@ li.innerHTML = `
     </span>
 
   </div>
+`;
 
-li.addEventListener("click" , () => {
-lancamentoSelecionado = item
-detalhesConteudo.innerHTML = `
-    <p><strong>Descrição:</strong>${item.descricao}</p>
+li.addEventListener("click", () => {
 
-               <p>strong>Descrição:</strong>$
-               {Number(item.valor).toLocalString(
-    "pt-BR",
-    {
-      style:"currency",
-      currency:"BRL"
-    }
-               )
-               }</p>
-  <p><strong>Categoria:</strong>${item.categoria || "Não informada"}</p>
+  lancamentoSelecionado = item;
 
-    <p><strong>Tipo:</strong>${item.tipo || "Não informado"}</p>
+  detalhesConteudo.innerHTML = `
+    <p><strong>Descrição:</strong> ${item.descricao}</p>
 
-    <p><strong>Data:</strong>${new Date(item.data +"T00:00:00").toLocaleDateString("pt-BR")}</p>
+    <p><strong>Valor:</strong> ${Number(item.valor).toLocaleString(
+      "pt-BR",
+      {
+        style: "currency",
+        currency: "BRL"
+      }
+    )}</p>
 
-    <p><strong>Forma de pagamento:</strong>${item.farma_pagamento || "Não informada"}</p>
+    <p><strong>Categoria:</strong> ${item.categoria || "Não informada"}</p>
 
-    <p><strong>Status:</strong>${item.status || "Não informado"}</p>
+    <p><strong>Tipo:</strong> ${item.tipo || "Não informado"}</p>
 
-    <p><strong>Observação:</strong>${item.observacao || "Nenhuma"}</p>
+    <p><strong>Data:</strong> ${new Date(item.data + "T00:00:00").toLocaleDateString("pt-BR")}</p>
 
-     <button
-    class="btn-excluir"
-    data-id="${item.id}"
-  >
-    🗑️
-  </button>
+    <p><strong>Forma de pagamento:</strong> ${item.forma_pagamento || "Não informada"}</p>
 
-    `:
-const btnExcluirDetalhes = document.getElementById("btn-excluir-detalhes");
+    <p><strong>Status:</strong> ${item.status || "Não informado"}</p>
 
-btnExcluirDetalhes.addEventListener("click", (event) => {
+    <p><strong>Observação:</strong> ${item.observacao || "Nenhuma"}</p>
 
-  event.stopPropagation();
+    <button
+      class="btn-excluir-detalhes"
+      id="btn-excluir-detalhes"
+    >
+      🗑️ Excluir lançamento
+    </button>
+  `;
 
-  idParaExcluir = lancamentoSelecionado.id;
+  const btnExcluirDetalhes = document.getElementById("btn-excluir-detalhes");
 
-  modalDetalhes.classList.remove("ativo");
+  btnExcluirDetalhes.addEventListener("click", (event) => {
 
-  modalExcluir.classList.add("ativo");
+    event.stopPropagation();
+
+    idParaExcluir = lancamentoSelecionado.id;
+
+    modalDetalhes.classList.remove("ativo");
+
+    modalExcluir.classList.add("ativo");
+
+  });
+
+  modalDetalhes.classList.add("ativo");
 
 });
-    
-    modalDetalhes.classList.add("ativo");
-    
-});
- 
 
 lista.appendChild(li);
     
