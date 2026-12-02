@@ -134,6 +134,11 @@ let idParaExcluir = null;
   }
 );
 
+bnFecharDetalhes.addEventlistener("click" , () => {
+  modalDetalhes.classList.remove("ativo");
+  lancamentoSelecionado = null;
+});
+
 btnConfirmarExclusao.addEventListener("click",async () => {
 
     if (!idParaExcluir) return;
