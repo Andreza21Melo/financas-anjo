@@ -113,6 +113,16 @@ const btnCancelar = document.getElementById("btn-cancelar");
 
 const btnConfirmarExclusao = document.getElementById("btn-confirmar-exclusao");
 
+const modalDetalhes = document.getElementById("modal-detalhes");
+
+const detalhesConteudo = document.getElementById("detalhes-conteudo");
+
+const  bntFecharDetalhes = document.getElementById("bnt-fechar-detalhes");
+
+const bntEditar = document.getElementById("bnt-editar");
+
+let lancamentoSelecionado = null;
+
 let idParaExcluir = null;
 
  btnCancelar.addEventListener("click", () => {
