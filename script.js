@@ -123,6 +123,13 @@ const btnEditar = document.getElementById("btn-editar");
 
 let lancamentoSelecionado = null;
 
+btnEditar.addEventListener("click", () => {
+  if(!lancamentoSelecionado) return;
+
+  console.log("Editar lançamento.",
+             lancamentoSelecionado);
+})
+
 let idParaExcluir = null;
 
  btnCancelar.addEventListener("click", () => {
